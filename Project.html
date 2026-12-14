@@ -382,5 +382,17 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     };
     run().catch(handleError);
   </script>
+<script>
+    scaffolding.vm.renderer.canvas.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const vm = scaffolding.vm;
+      const rect = vm.renderer.canvas.getBoundingClientRect();
+      const id = vm.renderer.pick(e.clientX - rect.left, e.clientY - rect.top);
+      const target = vm.runtime.targets.find((t) => t.drawableID === id);
+      if (target && target.sprite.name === 'Sprite27') {
+        window.location.href = 'https://www.youtube.com/watch?v=uv5k1wNsP68';
+      }
+    });
+  </script>
 </body>
 </html>
